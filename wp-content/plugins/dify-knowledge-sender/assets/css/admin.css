@@ -1,0 +1,134 @@
+/**
+ * Dify Knowledge Sender - 管理画面スタイル
+ *
+ * WordPress管理画面のデザインに合わせつつ、
+ * プラグイン固有のUIコンポーネントにスタイルを適用する。
+ */
+
+/* ラッパー */
+.dks-wrap {
+  max-width: 900px;
+}
+
+/* タブ */
+.dks-tabs {
+  margin-bottom: 0;
+}
+
+/* タブコンテンツ */
+.dks-tab-content {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-top: none;
+  padding: 20px;
+}
+
+/* フォーム */
+.dks-form .form-table th {
+  width: 160px;
+  padding-top: 15px;
+}
+
+.dks-form textarea {
+  width: 100%;
+  font-family: monospace;
+}
+
+/* 必須マーク */
+.required {
+  color: #d63638;
+}
+
+/* スピナー（送信中表示） */
+.dks-form .spinner {
+  float: none;
+  margin-top: 0;
+  vertical-align: middle;
+}
+
+/* 結果表示エリア */
+.dks-result {
+  margin-top: 15px;
+}
+
+/* ============================
+   送信履歴テーブル
+   ============================ */
+.dks-history-table .column-id {
+  width: 50px;
+}
+
+.dks-history-table .column-type {
+  width: 80px;
+}
+
+.dks-history-table .column-status {
+  width: 80px;
+}
+
+.dks-history-table .column-date {
+  width: 150px;
+}
+
+.dks-history-table .column-doc-id {
+  width: 200px;
+}
+
+.dks-history-count {
+  color: #50575e;
+  font-size: 13px;
+}
+
+/* 種別バッジ */
+.dks-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dks-badge-text {
+  background: #e7f3ff;
+  color: #0073aa;
+}
+
+.dks-badge-file {
+  background: #ecf7ed;
+  color: #00a32a;
+}
+
+/* ステータス表示 */
+.dks-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dks-status-success {
+  background: #ecf7ed;
+  color: #00a32a;
+}
+
+.dks-status-error {
+  background: #fcf0f1;
+  color: #d63638;
+}
+
+/* モノスペース（ID表示用） */
+.dks-mono {
+  font-family: monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* ============================
+   設定ページ
+   ============================ */
+.dks-wrap .form-table input[type="text"],
+.dks-wrap .form-table input[type="url"],
+.dks-wrap .form-table input[type="password"] {
+  width: 400px;
+}
