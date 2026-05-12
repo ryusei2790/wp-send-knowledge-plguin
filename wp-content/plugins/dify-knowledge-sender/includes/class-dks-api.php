@@ -58,7 +58,7 @@ class DKS_Api {
             'timeout' => 30,
         ) );
 
-        return $this->parse_response( $response );
+        return $this->parse_response( $response, $url );
     }
 
     /**
@@ -115,7 +115,7 @@ class DKS_Api {
             return array(
                 'success' => false,
                 'data'    => null,
-                'error'   => 'cURL error: ' . $curl_error,
+                'error'   => 'cURL error: ' . $curl_error . ' (URL: ' . $url . ')',
             );
         }
 
@@ -130,8 +130,12 @@ class DKS_Api {
             );
         }
 
-        // エラーレスポンス
-        $error_msg = $decoded['message'] ?? $decoded['error'] ?? "HTTP {$http_code}: Unknown error";
+        // エラーレスポンス: 切り分けのためURLと生レスポンス（先頭200文字）を含める
+        $error_msg = $decoded['message'] ?? $decoded['error'] ?? "HTTP {$http_code}";
+        $error_msg .= ' | URL: ' . $url;
+        if ( empty( $decoded ) && ! empty( $response_body ) ) {
+            $error_msg .= ' | Response: ' . mb_substr( wp_strip_all_tags( $response_body ), 0, 200 );
+        }
         return array(
             'success' => false,
             'data'    => $decoded,
@@ -143,15 +147,20 @@ class DKS_Api {
      * wp_remote_postのレスポンスをパースする
      *
      * @param array|WP_Error $response wp_remote_postのレスポンス
+     * @param string         $url      リクエストURL（エラー時に表示するため）
      * @return array ['success' => bool, 'data' => array|null, 'error' => string|null]
      */
-    private function parse_response( $response ) {
+    private function parse_response( $response, $url = '' ) {
         // WP_Errorチェック（通信失敗）
         if ( is_wp_error( $response ) ) {
+            $msg = $response->get_error_message();
+            if ( $url ) {
+                $msg .= ' | URL: ' . $url;
+            }
             return array(
                 'success' => false,
                 'data'    => null,
-                'error'   => $response->get_error_message(),
+                'error'   => $msg,
             );
         }
 
@@ -168,8 +177,14 @@ class DKS_Api {
             );
         }
 
-        // エラーレスポンスの解析
-        $error_msg = $decoded['message'] ?? $decoded['error'] ?? "HTTP {$http_code}: Unknown error";
+        // エラーレスポンス: 切り分けのためURLと生レスポンス（先頭200文字）を含める
+        $error_msg = $decoded['message'] ?? $decoded['error'] ?? "HTTP {$http_code}";
+        if ( $url ) {
+            $error_msg .= ' | URL: ' . $url;
+        }
+        if ( empty( $decoded ) && ! empty( $body ) ) {
+            $error_msg .= ' | Response: ' . mb_substr( wp_strip_all_tags( $body ), 0, 200 );
+        }
         return array(
             'success' => false,
             'data'    => $decoded,

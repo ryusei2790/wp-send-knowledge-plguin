@@ -64,9 +64,15 @@ class DKS_Settings {
         }
 
         // ベースURL: 末尾スラッシュを除去してサニタイズ
-        $sanitized['base_url'] = untrailingslashit(
+        // 末尾に /v{数字} のバージョンパスが無ければ /v1 を自動付与する
+        // （ユーザーが https://example.com だけ入力して 404 を起こす事故の対策）
+        $base_url = untrailingslashit(
             esc_url_raw( $input['base_url'] ?? $this->defaults['base_url'] )
         );
+        if ( ! empty( $base_url ) && ! preg_match( '#/v\d+$#', $base_url ) ) {
+            $base_url .= '/v1';
+        }
+        $sanitized['base_url'] = $base_url;
 
         // Dataset ID: テキストとしてサニタイズ
         $sanitized['dataset_id'] = sanitize_text_field( $input['dataset_id'] ?? '' );
