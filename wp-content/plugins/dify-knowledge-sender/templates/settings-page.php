@@ -43,7 +43,8 @@ $api_key = $settings->get_api_key();
                            value="<?php echo esc_attr( $options['base_url'] ); ?>">
                     <p class="description">
                         Dify Cloudなら <code>https://api.dify.ai/v1</code>、
-                        セルフホストなら <code>https://your-domain.com/v1</code> を指定してください。
+                        セルフホストなら <code>https://your-domain.com/v1</code> を指定してください。<br>
+                        <strong>末尾の <code>/v1</code> を付け忘れた場合は保存時に自動補完されます。</strong>
                     </p>
                 </td>
             </tr>
